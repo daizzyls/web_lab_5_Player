@@ -1,0 +1,284 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #f2f2f5;
+  background: radial-gradient(circle at 20% 0%, #2b2b3d 0%, #121218 55%, #0b0b10 100%);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.player-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 22px;
+  border-radius: 22px;
+  background: #191922;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #b9b9c9;
+}
+
+/* ---------- список треков ---------- */
+
+#trackList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 65vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+#trackList::-webkit-scrollbar {
+  width: 6px;
+}
+
+#trackList::-webkit-scrollbar-thumb {
+  background: #3a3a4a;
+  border-radius: 3px;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.track:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateX(2px);
+}
+
+.track img {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #26263a;
+}
+
+.track div {
+  min-width: 0;
+}
+
+.track p {
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track p:first-child {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.track p:last-child {
+  font-size: 13px;
+  color: #9a9aae;
+}
+
+/* ---------- плеер ---------- */
+
+#playerBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+#backBtn {
+  align-self: flex-start;
+}
+
+.cover {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 18px;
+  background: #26263a;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+}
+
+#trackTitle {
+  margin: 4px 0 0;
+  font-size: 19px;
+  text-align: center;
+}
+
+#trackArtist {
+  margin: 0;
+  font-size: 14px;
+  color: #9a9aae;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.progress span {
+  min-width: 34px;
+  font-size: 12px;
+  text-align: center;
+  color: #9a9aae;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: #34344a;
+  accent-color: #8b7bff;
+  cursor: pointer;
+}
+
+#progress {
+  flex: 1;
+}
+
+#volume {
+  width: 140px;
+  vertical-align: middle;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 50%;
+  background: #a79bff;
+  box-shadow: 0 0 0 4px rgba(139, 123, 255, 0.18);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 50%;
+  background: #a79bff;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+button {
+  font: inherit;
+  color: #e9e9f2;
+  background: #26263a;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 9px 14px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background: #32324a;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 16px;
+}
+
+#playBtn,
+#pauseBtn {
+  background: #6c5ce7;
+  border-color: transparent;
+}
+
+#playBtn:hover,
+#pauseBtn:hover {
+  background: #7d6df0;
+}
+
+#shuffleBtn {
+  width: auto;
+  padding: 0 14px;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+#lyricsBtn,
+#downloadLink {
+  display: inline-block;
+  padding: 8px 16px;
+  font-size: 13px;
+  text-decoration: none;
+  color: #c9c3ff;
+  background: transparent;
+  border: 1px solid rgba(167, 155, 255, 0.35);
+  border-radius: 12px;
+}
+
+#lyricsBtn:hover,
+#downloadLink:hover {
+  background: rgba(167, 155, 255, 0.12);
+}
+
+#playerBlock p:has(input) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 13px;
+  color: #9a9aae;
+}
+
+#lyricsText {
+  width: 100%;
+  max-height: 200px;
+  margin: 4px 0 0;
+  padding: 12px 14px;
+  overflow-y: auto;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: left;
+  color: #b6b6c8;
+  white-space: pre-line;
+}
